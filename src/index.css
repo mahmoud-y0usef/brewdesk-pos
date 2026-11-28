@@ -1,0 +1,46 @@
+:root { color-scheme: dark; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; --bg:#15130f; --panel:#201c16; --line:#3a3328; --acc:#d9a05b; --text:#f3ece0; --muted:#a79b88; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.app { max-width: 1200px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 1.5rem; } h1 span { color: var(--muted); font-weight: 400; font-size: 1rem; }
+.stats { display: flex; gap: 10px; }
+.stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: .75rem; color: var(--muted); }
+.stats b { display: block; font-size: 1.05rem; color: var(--text); }
+main { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+nav button, .pay button { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; }
+nav button.on, .pay button.on { background: var(--acc); color: #1b1408; border-color: var(--acc); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tile:hover { border-color: var(--acc); }
+.tile:active { transform: scale(.97); }
+.badge { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; color: #1b1408; background: var(--acc); }
+.badge.tea { background: #8fbf8f; } .badge.bakery { background: #e8b4a0; } .badge.food { background: #a9c4e8; } .badge.cold { background: #9fd8e0; } .name { font-weight: 600; text-align: center; } .price { color: var(--acc); font-size: .85rem; }
+.ticket { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; }
+.ticket h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.empty { color: var(--muted); font-size: .9rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+.ticket li { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); }
+.qty { display: inline-flex; gap: 8px; align-items: center; }
+.amt { min-width: 76px; text-align: right; }
+.row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-size: .9rem; }
+input { width: 90px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; color: var(--text); text-align: right; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin: 10px 0; font-size: .9rem; color: var(--muted); }
+dd { margin: 0; text-align: right; }
+.total { color: var(--text); font-size: 1.1rem; font-weight: 700; }
+.pay { display: flex; gap: 8px; margin-bottom: 8px; }
+.charge { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: var(--acc); color: #1b1408; font-weight: 700; font-size: 1rem; margin-top: 6px; }
+.charge:disabled { opacity: .4; cursor: not-allowed; }
+.clear { width: 100%; margin-top: 8px; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.clear:disabled { opacity: .4; }
+.err { color: #ff8a80; font-size: .85rem; margin: 6px 0 0; }
+.modal { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; padding: 16px; }
+.receipt { background: #f6f1e7; color: #222; width: 320px; padding: 20px; border-radius: 6px; font-family: ui-monospace, Menlo, monospace; }
+.receipt h3 { margin: 0; text-align: center; } .muted { text-align: center; color: #777; font-size: .75rem; }
+.receipt li { display: flex; justify-content: space-between; padding: 3px 0; font-size: .85rem; }
+.receipt dl { color: #444; border-top: 1px dashed #999; padding-top: 8px; } .receipt .total { color: #000; }
+.receipt button { width: 100%; padding: 10px; border: 0; background: #222; color: #fff; border-radius: 4px; }
+@media (max-width: 820px) { main { grid-template-columns: 1fr; } .ticket { position: static; } }
